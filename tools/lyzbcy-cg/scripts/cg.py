@@ -1,6 +1,7 @@
 """Inspect CG homework through an authenticated Edge tab."""
 import argparse
 import getpass
+from hashlib import sha256
 import imaplib
 import ssl
 from datetime import date, timedelta
@@ -32,9 +33,10 @@ class BridgeError(Exception):
 class Bridge:
     def __init__(self, address):
         self.address = address.rstrip("/") + "/command"
+        self.session = os.getenv("KIMI_WEBBRIDGE_SESSION") or "cg"
 
     def call(self, action, **args):
-        payload = json.dumps({"action": action, "args": args, "session": "cg"}).encode("utf-8")
+        payload = json.dumps({"action": action, "args": args, "session": self.session}).encode("utf-8")
         request = Request(self.address, payload, {"Content-Type": "application/json"})
         with urlopen(request, timeout=45) as response:
             reply = json.load(response)
@@ -283,6 +285,26 @@ def run_mail(args):
 
 
 
+def file_fingerprint(path):
+    digest = sha256()
+    size = 0
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(block)
+            size += len(block)
+    return {"bytes": size, "sha256": digest.hexdigest()}
+
+
+def verify_download(local, downloaded):
+    local_fingerprint = file_fingerprint(local)
+    downloaded_fingerprint = file_fingerprint(downloaded)
+    return {
+        "match": local_fingerprint == downloaded_fingerprint,
+        "local": local_fingerprint,
+        "downloaded": downloaded_fingerprint,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--daemon-url", default="http://127.0.0.1:10086")
@@ -290,6 +312,9 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("login-status", help="检查 Edge 中 CG 课程列表是否可用")
     commands.add_parser("assignments", help="逐门核对当前作业和题目提交状态")
+    verify_parser = commands.add_parser("verify-download", help="离线核对本地提交件与平台下载件")
+    verify_parser.add_argument("local", type=Path, help="本地定稿文件")
+    verify_parser.add_argument("downloaded", type=Path, help="从该作业页面下载的文件")
     mail_parser = commands.add_parser("mail", help="只读检索本人校园邮箱收件箱")
     mail_parser.add_argument("--account", help="本人完整校园邮箱地址；交互模式可省略")
     mail_parser.add_argument("--password-stdin", action="store_true", help="从授权标准输入读取密码，不接受命令行密码")
@@ -302,6 +327,10 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     try:
+        if args.command == "verify-download":
+            data = verify_download(args.local, args.downloaded)
+            print(json.dumps({"ok": data["match"], "data": data}, ensure_ascii=False))
+            return 0 if data["match"] else 1
         if args.command == "mail":
             data = run_mail(args)
         else:
@@ -314,10 +343,16 @@ def main():
         print(json.dumps({"ok": True, "data": data}, ensure_ascii=False))
         return 0
     except (BridgeError, MailError, URLError, TimeoutError, OSError, ValueError) as error:
-        code = error.code if isinstance(error, (BridgeError, MailError)) else "bridge_request_failed"
+        if args.command == "verify-download":
+            code = "file_read_failed"
+        else:
+            code = error.code if isinstance(error, (BridgeError, MailError)) else "bridge_request_failed"
         print(json.dumps({"ok": False, "error": {"code": code, "message": str(error)}},
                          ensure_ascii=False))
         return 1
+    finally:
+        if args.command != "verify-download":
+            schedule()
 
 
 if __name__ == "__main__":
@@ -330,8 +365,4 @@ if __name__ == "__main__":
             except BridgeError:
                 pass
         sys.exit(subprocess.call([sys.executable, str(staged), *sys.argv[1:]], env=env))
-    try:
-        result = main()
-    finally:
-        schedule()
-    sys.exit(result)
+    sys.exit(main())
