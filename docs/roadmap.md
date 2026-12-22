@@ -1,8 +1,14 @@
 # Roadmap
 
 ## 现状
-- **稳定** — zongce-fill v1.1.0：综测个人加分项自动填报（2025-2026 学年可用）
-- 最后更新：2026-09-15
+
+[工具列表及当前版本](../README.md) · 各工具独立维护，版本以工具目录中的 VERSION 为准。
+
+### 2026-12-22 · ejiangnan-leave 1.0.0
+
+- 新增查进度、单独销假、旧单销假后请假、草稿及提交核验。按本次实际资料填写，无内置个人信息或外部通知。
+- [使用说明](../tools/ejiangnan-leave/README.md) · [操作流程](../tools/ejiangnan-leave/SKILL.md)
+- 刷新仓库首页的工具索引、版本与跨平台安装说明。
 
 ## zongce-fill
 

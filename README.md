@@ -1,72 +1,68 @@
-# JNU实用工具包（JNU-Toolkit）
+# JNU-Toolkit · 江南大学实用工具包
 
-江南大学同学的 AI 实用工具集合。第一个工具：**综测个人加分项自动填报助手（zongce-fill）**——把每年开学最痛苦的综测填表，从一下午压缩到十分钟。
+给江南大学同学用的 6 个 AI 技能。按需安装一个，就能在自己的浏览器或本地文件夹里开始使用。
 
-## 🧰 工具列表
+**新工具** · [e江南请假与销假](tools/ejiangnan-leave/) 支持查进度、单独销假、准备草稿和提交申请。遇到上次请假还没销的情况，会先核对那次的日期和实际出行情况。
 
-| 工具 | 用途 | 状态 |
-|---|---|---|
-| [zongce-fill](tools/zongce-fill/) | 人工智能与计算机学院综测《个人加分项信息统计表》自动填报：访谈 → 自动算分 → 生成表格 → 校验 → 对抗性评审 → 经本人同意后打包提交 | ✅ v1.1.0 可用 |
-| [lyzbcy-cg](tools/lyzbcy-cg/) | 复用已登录的 Edge 检查 CG 作业及提交状态；经本人授权只读检索校园邮箱 | v1.0.2 |
-| [jnu-mail](tools/jnu-mail/) | Edge 保存凭据自动登录学校邮箱、分页抓取与面试/材料待办核对；不导出密码 | v1.0.0 |
-| [jnu-graduation-check](tools/jnu-graduation-check/) | 检查本人毕设选题、导师、课题详情、阶段进度和截止时间 | v1.0.0（只读核验） |
-| [jnu-graduation-prep](tools/jnu-graduation-prep/) | 依据当年通知、样例和真实课题提前准备并审查开题、外文、论文和研究记录 | v1.0.0（材料准备与审查） |
+## 选一个工具
 
-毕设核验：把 `tools/jnu-graduation-check` 复制到 AI 技能目录，连接本人 Edge 浏览器，在官方入口完成统一认证，再对 AI 说 **“帮我核对毕业设计选题和下一步截止时间”**。该技能不会替你盲选课题、提交材料或绕过身份认证。
+| 你想做什么 | 安装目录 | 版本 | 试着对 AI 说 |
+| --- | --- | --- | --- |
+| e江南请假、销假 | [ejiangnan-leave](tools/ejiangnan-leave/) | 1.0.0 | 帮我查上次请假是否需要销假。 |
+| 查 CG 作业和提交状态 | [lyzbcy-cg](tools/lyzbcy-cg/SKILL.md) | 1.0.3 | 列出还没提交的 CG 作业和截止时间。 |
+| 整理校园邮件 | [jnu-mail](tools/jnu-mail/SKILL.md) | 1.0.0 | 查最近的面试通知，整理待办和材料。 |
+| 查毕设选题和进度 | [jnu-graduation-check](tools/jnu-graduation-check/SKILL.md) | 1.0.0 | 核对我的课题、导师和下一步截止时间。 |
+| 准备毕设材料 | [jnu-graduation-prep](tools/jnu-graduation-prep/SKILL.md) | 1.0.0 | 按今年通知和老师样例核对开题报告。 |
+| 人工智能与计算机学院综测填报 | [zongce-fill](tools/zongce-fill/SKILL.md) | 1.2.8 | 根据空白模板和证书整理加分项，先给我核对。 |
 
-毕设准备：把 `tools/jnu-graduation-prep` 复制到 AI 技能目录，把自己当年的通知、导师样例、正式课题和已有工程证据放在本地工作区，再对 AI 说 **“按老师样例提前准备可完成的毕业设计材料，并核对格式与证据”**。工具不会替学生签名、虚构论文数据或把准备稿标成已提交。
+## 安装一个技能
 
-## 🚀 快速开始（以 zongce-fill 为例）
+使用支持本地 SKILL.md 的 AI 工具。[下载仓库 ZIP](https://github.com/lyzbcy/JNU-Toolkit/archive/refs/heads/main.zip) 并解压，把 tools 下需要的整个文件夹复制到 AI 的技能目录。也可以使用下面的命令。示例目录为 ~/.agents/skills，按你的客户端设置调整路径。
 
-### 前置条件
-- 任一支持 `.agents/skills/` 目录的 AI 命令行工具（ZCode、Claude Code 兼容 CLI 等）
-- Python 3.9+，`pip install openpyxl`
-
-### 安装
+<details>
+<summary>macOS / Linux</summary>
 
 ```bash
 git clone https://github.com/lyzbcy/JNU-Toolkit.git
-# 把工具复制进 AI CLI 的技能目录
-xcopy /e /i /y "JNU-Toolkit\tools\zongce-fill" "%USERPROFILE%\.agents\skills\zongce-fill"   (Windows)
-cp -r JNU-Toolkit/tools/zongce-fill ~/.agents/skills/                                         (macOS/Linux)
+mkdir -p "$HOME/.agents/skills"
+cp -R JNU-Toolkit/tools/ejiangnan-leave "$HOME/.agents/skills/"
 ```
 
-### 使用
-1. 新建文件夹，放入学院下发的《本科生综测个人加分项信息统计表》空白模板
-2. 在该文件夹启动你的 AI CLI
-3. 对它说：**"帮我填综测表"**，然后把获奖证书/成绩单截图直接丢给它
+</details>
 
-## 🛡️ 可靠性设计
+<details>
+<summary>Windows PowerShell</summary>
 
-这个工具替你填报，也替你把关。每份产出在提交前要过四道关：
-
-1. **脚本算分**——分值表直接内置自《学院综测实施细则（2025年7月修订）》，AI 不心算
-2. **格式校验**——下拉选项、必填项、表格结构逐格核对，不破坏学院模板
-3. **对抗性评审**——独立复查视角发起 7 类攻击：模板篡改 / 生成后手工改分 / 分数虚报 / 缺佐证 / 超学年 / 重复申报 / 可疑模式。任一攻击得手即禁止提交
-4. **双重同意**——写入表格前、提交前各需本人明确确认；缺佐证的项要么补材料要么删行
-
-另有：静默自动更新（每天首次使用自动对齐远端版本）、填报日志留痕、15 天冷却的单次 star 提示。
-
-## 📐 目录结构
-
-```
-JNU-Toolkit/
-├── tools/               ← 各工具（每个是一个可独立安装的 skill）
-│   └── zongce-fill/
-│       ├── SKILL.md     ← 工作流主文档
-│       ├── VERSION      ← 版本号（静默更新锚点）
-│       ├── references/  ← 评分规则、表格结构规格
-│       ├── scripts/     ← fill_form / validate / adversarial_review / package_submit / silent_update
-│       └── assets/      ← 空白模板、材料示例、提交配置
-├── guides/              ← 面向人的填报指南（HTML）
-└── docs/                ← roadmap 与开发记录
+```powershell
+git clone https://github.com/lyzbcy/JNU-Toolkit.git
+New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"
+Copy-Item -Recurse -Path ".\JNU-Toolkit\tools\ejiangnan-leave" -Destination "$HOME\.agents\skills"
 ```
 
-## ⚠️ 说明
+</details>
 
-- 分值规则以学院当年正式文件为准；细则未明确的口径（如部分竞赛三等奖档位、论文分区）一律标记"待班长/辅导员核定"，本工具不擅自拍板。
-- 空白模板来自学院下发的通知材料包，每年请以最新官方版本为准替换 `assets/` 中的模板。
-- 本工具只做信息整理与算分，**不替你编造任何材料**——弄虚作假会取消当学年评奖评优资格，不值得。
+重新加载技能或开启新会话。安装其他工具时，替换命令中的 ejiangnan-leave，按对应 SKILL.md 配好依赖。根目录的 [SKILL.md](SKILL.md) 供维护者使用。
+
+## 第一次使用 e江南请假
+
+1. 让 AI 连接你自己的浏览器，例如通过 Kimi WebBridge。需要统一认证时，在学校页面自行扫码或完成验证。
+2. 说「明天有课，需要离校请一天事假。先核对资料，填好后等我确认」。提供实际理由、目的地、紧急联系人及电话、辅导员、任课老师、班长和本次沟通截图。其他证明按学校要求准备。
+3. 如果上次请假仍待销假，先核对旧单日期并说明是否实际出行。只想销假也可以直接说「帮我销上次的假」。
+4. 核对天数、人员和附件后再提交。AI 会重新打开原流水确认进度。**待审核不代表已批准**。只想查进度时请说明「只查不填」，创建草稿和上传附件都会把资料保存到学校系统。
+
+[查看请假与销假用法](tools/ejiangnan-leave/README.md) · [学校办理入口](https://ehall.jiangnan.edu.cn/infoplus/form/XSRCQJ/start)
+
+## 其他工具需要准备什么
+
+- **CG 和邮箱**使用本人 Edge 会话。校园邮箱工具需要 Python 3.10+ 和 Kimi WebBridge。打开邮件可能改变已读状态。
+- **毕设核验**只读选题和进度。**毕设准备**需要当年通知、导师样例和自己的研究材料。请本人核实内容、签名并提交。
+- **综测填报**需要 Python、openpyxl、当年空白模板及真实佐证。工具根据学院细则算分、校验格式、复查佐证，经本人确认后打包。规则和模板以当年学院通知为准，有争议的分值请班长或辅导员核定。[查看填报指南](guides/综测填报指南.html)
+
+## 隐私和反馈
+
+仅操作本人有权使用的账号和材料。请在仓库外保存个人资料，勿在 Issue、截图或提交中附带姓名、学号、电话、验证码、会话信息或私人单据链接。反馈问题时提供工具版本、所在步骤和脱敏后的错误提示即可。
+
+开发者可查看[文档导航](docs/agent.md)、[技术约定](docs/tech.md)和[更新记录](docs/roadmap.md)。
 
 ## 📄 License
 
