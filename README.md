@@ -77,4 +77,4 @@ MIT © [lyzbcy](https://lyzbcy.github.io/)
 
 欢迎加入捞鱼 QQ 粉丝群，交流工具使用体验和建议：
 
-[![加入 QQ 群](https://lyzbcy.github.io/weshoto-study/img/qq-group.jpg)](https://lyzbcy.github.io/weshoto-study/img/qq-group.jpg)
+[![加入 QQ 群](https://lyzbcy.github.io/laoyu-public-assets/img/qq-group.jpg)](https://lyzbcy.github.io/laoyu-public-assets/img/qq-group.jpg)
