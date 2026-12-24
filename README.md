@@ -1,13 +1,15 @@
 # JNU-Toolkit · 江南大学实用工具包
 
-给江南大学同学用的 6 个 AI 技能。按需安装一个，就能在自己的浏览器或本地文件夹里开始使用。
+给江南大学同学用的 8 个 AI 技能。按需安装一个，就能在自己的浏览器或本地文件夹里开始使用。
 
-**新工具** · [e江南请假与销假](tools/ejiangnan-leave/) 支持查进度、单独销假、准备草稿和提交申请。遇到上次请假还没销的情况，会先核对那次的日期和实际出行情况。
+**新工具** · [期末评教](tools/jnu-course-evaluation/SKILL.md) 会先对照本学期课表和合授名单，等你确认再逐门分档。[查 QQ 邮箱](tools/qq-mail-check/SKILL.md) 可以搜索通知和邀请、核对正文与来信身份。
 
 ## 选一个工具
 
 | 你想做什么 | 安装目录 | 版本 | 试着对 AI 说 |
 | --- | --- | --- | --- |
+| 核对课程、完成期末评教 | [jnu-course-evaluation](tools/jnu-course-evaluation/SKILL.md) | 1.0.0 | 先列出本学期待评课程、教师与截止时间，等我确认。 |
+| 查个人 QQ 邮箱 | [qq-mail-check](tools/qq-mail-check/SKILL.md) | 1.0.0 | 找本周的项目邀请，核实发信域和下一步，不回信。 |
 | e江南请假、销假 | [ejiangnan-leave](tools/ejiangnan-leave/) | 1.0.0 | 帮我查上次请假是否需要销假。 |
 | 查 CG 作业和提交状态 | [lyzbcy-cg](tools/lyzbcy-cg/SKILL.md) | 1.0.3 | 列出还没提交的 CG 作业和截止时间。 |
 | 整理校园邮件 | [jnu-mail](tools/jnu-mail/SKILL.md) | 1.0.0 | 查最近的面试通知，整理待办和材料。 |
@@ -42,6 +44,13 @@ Copy-Item -Recurse -Path ".\JNU-Toolkit\tools\ejiangnan-leave" -Destination "$HO
 </details>
 
 重新加载技能或开启新会话。安装其他工具时，替换命令中的 ejiangnan-leave，按对应 SKILL.md 配好依赖。根目录的 [SKILL.md](SKILL.md) 供维护者使用。
+
+## 使用评教与查信技能
+
+两个工具都能单独安装，复用本人 Edge 登录态，支持 Kimi WebBridge。使用上面命令时将目录名换成对应的工具名。所附 JavaScript 供能操作网页的 AI 在指定标签页执行，无需额外 npm 依赖。
+
+- **期末评教** · 从 [e江南](https://e.jiangnan.edu.cn/) 的「AI智鼋教务平台」进入，先查个人课表再查学生评价系统。本人复核后按当期规则和本人反馈分档。下一步可能保存草稿，最终提交可能无法修改。只查状态请说「只查不填」。
+- **QQ 邮箱** · 打开 [个人 QQ 邮箱](https://mail.qq.com/) 并核对账号。按关键词扫描列表，选定目标后再读详情，可能变成已读。工具不自动发送或报名。学校邮箱请用 jnu-mail。
 
 ## 第一次使用 e江南请假
 
