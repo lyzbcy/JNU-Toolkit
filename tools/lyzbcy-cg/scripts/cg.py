@@ -111,16 +111,19 @@ def navigate(bridge, url, new_tab):
         bridge.call("attach_tab", tabId=matches[-1]["tabId"])
 
 
-def scan(bridge, base):
+def scan(bridge, base, course=None):
     frame = bridge.cdp("Page.getFrameTree")["frameTree"]["frame"]
     context = bridge.cdp("Page.createIsolatedWorld", frameId=frame["id"],
                          worldName="cg-homework")["executionContextId"]
     reader = (HERE / "scan.js").read_text(encoding="utf-8")
-    bridge.evaluate("void (" + reader + ")(" + json.dumps(base) + ")", context)
+    arguments = json.dumps([base, course])
+    bridge.evaluate("void (" + reader + ")(..." + arguments + ")", context)
     deadline = time.monotonic() + 150
     while time.monotonic() < deadline:
         state = bridge.evaluate("globalThis.cgHomeworkScan ?? null", context)
         if state and state["done"]:
+            if state.get("error"):
+                raise BridgeError(state["error"]["code"], state["error"]["message"])
             return state
         time.sleep(2)
     raise BridgeError("scan_timeout", "课程扫描超时。请检查 Edge 中的 CG 页面后重试。")
@@ -311,7 +314,8 @@ def main():
     parser.add_argument("--url", help="CG 课程列表链接")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("login-status", help="检查 Edge 中 CG 课程列表是否可用")
-    commands.add_parser("assignments", help="逐门核对当前作业和题目提交状态")
+    assignments = commands.add_parser("assignments", help="核对当前作业和题目提交状态")
+    assignments.add_argument("--course", help="唯一课程名片段或数字课程 ID，省略时扫描全部")
     verify_parser = commands.add_parser("verify-download", help="离线核对本地提交件与平台下载件")
     verify_parser.add_argument("local", type=Path, help="本地定稿文件")
     verify_parser.add_argument("downloaded", type=Path, help="从该作业页面下载的文件")
@@ -339,7 +343,7 @@ def main():
             bridge = Bridge(args.daemon_url)
             state = open_courses(bridge, url, base)
             data = ({"logged_in": True, "course_count": state["count"]}
-                    if args.command == "login-status" else scan(bridge, base))
+                    if args.command == "login-status" else scan(bridge, base, args.course))
         print(json.dumps({"ok": True, "data": data}, ensure_ascii=False))
         return 0
     except (BridgeError, MailError, URLError, TimeoutError, OSError, ValueError) as error:

@@ -10,8 +10,8 @@
 | --- | --- | --- | --- |
 | 核对课程、完成期末评教 | [jnu-course-evaluation](tools/jnu-course-evaluation/SKILL.md) | 1.0.0 | 先列出本学期待评课程、教师与截止时间，等我确认。 |
 | 查个人 QQ 邮箱 | [qq-mail-check](tools/qq-mail-check/SKILL.md) | 1.0.0 | 找本周的项目邀请，核实发信域和下一步，不回信。 |
-| e江南请假、销假 | [ejiangnan-leave](tools/ejiangnan-leave/) | 1.0.0 | 帮我查上次请假是否需要销假。 |
-| 查 CG 作业和提交状态 | [lyzbcy-cg](tools/lyzbcy-cg/SKILL.md) | 1.0.3 | 列出还没提交的 CG 作业和截止时间。 |
+| e江南请假、销假 | [ejiangnan-leave](tools/ejiangnan-leave/) | 1.0.1 | 对照上课日期查请假审批，只读不建单。 |
+| 查 CG 作业和提交状态 | [lyzbcy-cg](tools/lyzbcy-cg/SKILL.md) | 1.1.0 | 只查指定学期的一门课，对照课程通知列出还缺哪些凭据。 |
 | 整理校园邮件 | [jnu-mail](tools/jnu-mail/SKILL.md) | 1.0.0 | 查最近的面试通知，整理待办和材料。 |
 | 查毕设选题和进度 | [jnu-graduation-check](tools/jnu-graduation-check/SKILL.md) | 1.0.0 | 核对我的课题、导师和下一步截止时间。 |
 | 准备毕设材料 | [jnu-graduation-prep](tools/jnu-graduation-prep/SKILL.md) | 1.0.0 | 按今年通知和老师样例核对开题报告。 |

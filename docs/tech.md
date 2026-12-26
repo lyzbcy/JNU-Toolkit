@@ -4,6 +4,10 @@
 更新复用 cg 的发行包 SHA-256、文件白名单和缓存分发模式。jnu-mail 使用独立 tag mail-vX.Y.Z。每天首次在后台检测，下载验真后暂存到用户缓存，下次命令采用该完整版本；失败继续旧版。不存在桌面客户端，无需客户端安装器或应用重启。版本目标每次网络检查重新读取，不能拿旧缓存冒充查新成功。
 公开发布前检查 Git diff、白名单 ZIP 及秘密扫描。真实验收仅保留脱敏结论，原始邮件与截图不进入仓库。
 
+## CG 作业检查
+
+Python 3.10+ 运行 `python -m unittest discover -s tools/lyzbcy-cg/tests`，Node.js 20+ 运行 `node --test tests/cg.test.cjs`。测试使用合成页面和文件，覆盖唯一匹配、无匹配、多学期冲突、跨课菜单与同名下载件。变更课程筛选时确保筛选在切课请求之前生效。发行名为 cg-vX.Y.Z，lyzbcy-cg.zip 仅包含 scripts/update.py 中 FILES 列出的文件，顶层目录为 lyzbcy-cg。
+
 ## ejiangnan-leave
 
 独立复制工具目录即可安装，随仓库源码分发。运行时使用浏览器，JavaScript 助手只操作指定学校表单，不保存用户数据。维护时在仓库根目录用 Node.js 20+ 执行 `node --test tests/ejiangnan-leave.test.cjs`。测试只使用合成页面。调整控件时，同时更新操作说明与测试。表单变更后先人工核对字段，不能用真实提交做回归测试。
